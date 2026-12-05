@@ -1,1 +1,178 @@
-hello world
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sofia Faltenbacher</title>
+  <meta name="description" content="Personal website" />
+
+  <!-- Same typefaces as causy.dev: Nunito (headings) and Open Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Design tokens taken verbatim from the causy.dev design system */
+    :root {
+      --semanticBrand: #9368e6;
+      --colorPrimary5: #9368e6;
+      --colorPrimary6: #7138de;
+      --colorPrimary10: #160830;
+      --colorNeutralLight0: #fcfbfe;
+
+      /* Light-mode role mapping */
+      --text: var(--colorPrimary10);         /* dark violet */
+      --heading: var(--colorPrimary10);
+      --link: var(--colorPrimary5);          /* light violet (causy brand) */
+      --link-hover: var(--colorPrimary6);
+      --bg: var(--colorNeutralLight0);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+    }
+
+    body {
+      color: var(--text);
+      font-family: "Open Sans", sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Light version of causy's blurred violet background */
+    #bg-blur {
+      background: linear-gradient(130deg, #9368e654, var(--bg));
+      position: fixed;
+      top: -20px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      filter: blur(100px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12vh 2vw;
+    }
+
+    /* Mirrors causy's .content-card */
+    .content-card {
+      width: 100%;
+      max-width: 820px;
+      padding: 24px;
+      border-radius: 24px;
+      background: #fffc;
+      box-shadow: 0 4px 4px #9368e626;
+      backdrop-filter: blur(15.9px);
+      -webkit-backdrop-filter: blur(15.9px);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .photo {
+      flex: 0 0 auto;
+      width: 240px;
+      height: auto;
+      border-radius: 24px;
+      display: block;
+    }
+
+    .text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Nunito, sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: normal;
+      color: var(--heading);
+    }
+
+    .bio {
+      margin: 0;
+      max-width: 52ch;
+    }
+
+    .links {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    a {
+      color: var(--link);
+      font-family: Nunito, sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    @media screen and (max-width: 640px) {
+      .content-card { flex-direction: column; text-align: center; }
+      .text { align-items: center; }
+      .links { justify-content: center; }
+      .photo { width: 200px; }
+    }
+
+    @media screen and (max-width: 380px) {
+      h1 { font-size: 1.25rem; }
+      .content-card { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-blur"></div>
+
+  <main>
+    <section class="content-card">
+      <img class="photo" src="IMG_6120.jpeg" alt="Portrait of Sofia Faltenbacher" />
+
+      <div class="text">
+        <h1>Sofia Faltenbacher</h1>
+
+        <p class="bio">
+          Hi, I am a PhD researcher in causality at the University of Potsdam
+          and hold a master’s degree in maths from TU Berlin. I work on the
+          formalization of causality and have worked on the reliability of
+          causal discovery methods. Before my PhD, I developed the open-source causal discovery package
+          <a href="https://causy.dev">causy</a>.
+        </p>
+
+        <ul class="links">
+          <li><a href="https://github.com/this-is-sofia">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/sofia-faltenbacher-346683172/">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=48toKvMAAAAJ&amp;hl=de&amp;oi=ao">Google Scholar</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
